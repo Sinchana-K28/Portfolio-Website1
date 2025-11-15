@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Editkaro.in — Enhanced Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060b12; --layer:#0c141f; --muted:#9aa8b6; --accent1:#00e0d6; --accent2:#4b8cff;
+    --glass:rgba(255,255,255,0.04); --radius:16px; --maxw:1300px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Inter, sans-serif;}
+  body{background:radial-gradient(circle at 20% 20%, #071423, #060b12 70%);color:#eef4fa;overflow-x:hidden;}
+
+  /* Layout */
+  .shell{max-width:var(--maxw);margin:30px auto;padding:20px;display:grid;grid-template-columns:250px 1fr;gap:22px;}
+
+  /* Sidebar */
+  .sidebar{background:linear-gradient(180deg,rgba(255,255,255,0.02), transparent);padding:20px;border-radius:var(--radius);height:calc(100vh - 80px);position:sticky;top:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 8px 32px rgba(0,0,0,0.4);}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .badge{width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#062;box-shadow:0 10px 30px rgba(0,0,0,0.45);}
+  .brand h1{font-size:20px;}
+  .brand p{margin-top:3px;color:var(--muted);font-size:12px;}
+
+  nav.side-nav{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+  nav.side-nav button{background:rgba(255,255,255,0.03);border:none;padding:10px;border-radius:12px;color:var(--muted);text-align:left;cursor:pointer;font-weight:600;transition:0.25s;}
+  nav.side-nav button:hover{background:rgba(255,255,255,0.06);color:white;transform:translateX(4px);}
+
+  /* Quick Contact */
+  .contact-card{margin-top:auto;padding:16px;background:linear-gradient(90deg, rgba(0,224,214,0.06), rgba(75,140,255,0.05));border-radius:14px;box-shadow:0 6px 22px rgba(0,0,0,0.25);}
+  .contact-card h4{margin-bottom:6px;}
+  .floating-cta{display:flex;gap:10px;margin-top:10px;}
+
+  .btn{padding:10px 16px;border-radius:999px;border:none;font-weight:700;cursor:pointer;transition:0.25s;}
+  .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#062;box-shadow:0 10px 26px rgba(0,224,214,0.2);} 
+  .btn.primary:hover{transform:translateY(-4px);} 
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);} 
+  .btn.ghost:hover{color:white;transform:translateY(-4px);} 
+
+  /* MAIN */
+  .main{}
+
+  /* Hero */
+  .hero{background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);padding:24px;border-radius:16px;display:flex;justify-content:space-between;gap:20px;box-shadow:0 8px 32px rgba(0,0,0,0.4);} 
+  .hero-left{max-width:65%;}
+  .hero-left h2{font-size:30px;font-weight:800;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-left p{margin-top:10px;color:var(--muted);line-height:1.55;}
+  .hero-actions{margin-top:18px;display:flex;gap:12px;}
+
+  .stats{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;}
+  .stat{min-width:100px;text-align:center;background:var(--glass);padding:10px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,0.25);} 
+
+  /* Filters */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .pill{padding:8px 14px;border-radius:30px;background:rgba(255,255,255,0.03);cursor:pointer;font-size:13px;color:var(--muted);transition:0.25s;border:1px solid transparent;}
+  .pill:hover{background:rgba(255,255,255,0.06);} 
+  .pill.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#062;font-weight:700;box-shadow:0 10px 30px rgba(75,140,255,0.28);} 
+
+  /* Preview Cards */
+  .hero-right{width:320px;display:flex;flex-direction:column;gap:14px;}
+  .preview-card{background:var(--glass);padding:14px;border-radius:14px;box-shadow:0 6px 26px rgba(0,0,0,0.3);} 
+  .preview-card small{color:var(--muted);} 
+  .preview-card .title{margin-top:6px;font-weight:700;} 
+
+  /* Gallery */
+  .gallery{margin-top:24px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px;} 
+  .m-card{background:linear-gradient(180deg, rgba(255,255,255,0.02),transparent);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.55);cursor:pointer;transition:0.3s;} 
+  .m-card:hover{transform:translateY(-8px) scale(1.02);} 
+  .m-thumb{position:relative;padding-top:55%;}
+  .m-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .m-meta{padding:14px;display:flex;justify-content:space-between;align-items:center;}
+  .badge-mini{background:rgba(255,255,255,0.1);padding:6px 10px;border-radius:10px;font-size:12px;color:var(--muted);} 
+
+  /* About */
+  .about-box{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:20px;border-radius:16px;margin-top:30px;box-shadow:0 8px 32px rgba(0,0,0,0.3);} 
+
+  /* Contact */
+  .contact-section{margin-top:30px;display:grid;grid-template-columns:1fr 380px;gap:20px;} 
+  .contact-left{background:var(--glass);padding:22px;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,0.38);} 
+  .contact-right{background:linear-gradient(90deg,rgba(0,224,214,0.06),rgba(75,140,255,0.05));padding:22px;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,0.34);} 
+  form{display:grid;gap:14px;} 
+  input,textarea{padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);color:#eef4fa;} 
+  .send{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:12px;border-radius:10px;border:none;font-weight:700;color:#062;} 
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:999;padding:20px;} 
+  .modal.open{display:flex;} 
+  .player{width:min(1100px,95%);background:#000;border-radius:16px;overflow:hidden;} 
+  .player iframe{width:100%;height:60vh;} 
+  .player .meta{padding:12px;background:#0a1018;display:flex;justify-content:space-between;align-items:center;} 
+
+  @media(max-width:980px){.shell{grid-template-columns:1fr;}.sidebar{position:relative;height:auto;}.gallery{grid-template-columns:1fr;}.contact-section{grid-template-columns:1fr;}.hero{flex-direction:column;}.hero-left{max-width:100%;}.hero-right{width:100%;}}
+
+</style>
+</head>
+<body>
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="badge">EK</div>
+        <div>
+          <h1>Editkaro.in</h1>
+          <p>Social • Ads • Editing</p>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button onclick="scrollToSection('home')">Home</button>
+        <button onclick="scrollToSection('portfolio')">Portfolio</button>
+        <button onclick="scrollToSection('about')">About</button>
+        <button onclick="scrollToSection('contact')">Contact</button>
+      </nav>
+
+      <div class="contact-card">
+        <h4>Need Quick Quote?</h4>
+        <small>We reply within 20 minutes.</small>
+        <div class="floating-cta">
+          <button class="btn primary" onclick="scrollToSection('contact')">Message</button>
+          <button class="btn ghost" onclick="openWhatsApp()">WhatsApp</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- HERO -->
+      <section id="home" class="hero">
+        <div class="hero-left">
+          <h2>Cinematic, Fast & Powerful Editing</h2>
+          <p>We turn raw footage into stunning social-first videos that capture attention and drive engagement across all platforms.</p>
+
+          <div class="hero-actions">
+            <button class="btn primary" onclick="scrollToSection('portfolio')">View Portfolio</button>
+            <button class="btn ghost" onclick="scrollToSection('contact')">Hire Us</button>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>1.2K+</strong><small>Projects</small></div>
+            <div class="stat"><strong>4.9</strong><small>Rating</small></div>
+            <div class="stat"><strong>95%</strong><small>Retention</small></div>
+          </div>
+
+          <!-- FILTER PILLS -->
+          <div class="filters" id="filters">
+            <div class="pill active" data-filter="all">All</div>
+            <div class="pill" data-filter="short">Short</div>
+            <div class="pill" data-filter="long">Long</div>
+            <div class="pill" data-filter="gaming">Gaming</div>
+            <div class="pill" data-filter="football">Football</div>
+            <div class="pill" data-filter="ecom">eCommerce</div>
+            <div class="pill" data-filter="doc">Documentary</div>
+            <div class="pill" data-filter="color">Color</div>
+            <div class="pill" data-filter="anime">Anime</div>
+            <div class="pill" data-filter="ads">Ads</div>
+          </div>
+        </div>
+
+        <!-- Preview cards -->
+        <div class="hero-right">
+          <div class="preview-card">
+            <small>Featured</small>
+            <div class="title">Cinematic Ad</div>
+            <button class="btn ghost" style="margin-top:6px" onclick="openLightbox('Zi_XLOBDo_Y','Featured Ad')">Preview</button>
+          </div>
+
+          <div class="preview-card">
+            <small>Client Says</small>
+            <p style="margin-top:8px;color:var(--muted);font-size:13px;">"Editkaro increased our conversions by 38% in one week."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" style="margin-top:24px;">
+        <div class="gallery" id="gallery">
+          <!-- Cards (same as before, kept functional) -->
+          <article class="m-card" data-cat="short" data-title="Short Dance Reel" data-video="YbJOTdZBX1g">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Short Dance Reel</div><div class="m-cat">Short • 0:30</div></div><div class="badge-mini">Short</div></div>
+          </article>
+
+          <article class="m-card" data-cat="ecom" data-title="Apparel Ad" data-video="JGwWNGJdvx8">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Apparel Ad</div><div class="m-cat">eCom • 0:45</div></div><div class="badge-mini">Ad</div></div>
+          </article>
+
+          <article class="m-card" data-cat="gaming" data-title="FPS Montage" data-video="wXhTHyIgQ_U">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/tVj0ZTS4WF4/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">FPS Montage</div><div class="m-cat">Gaming • 1:20</div></div><div class="badge-mini">Game</div></div>
+          </article>
+
+          <article class="m-card" data-cat="football" data-title="Football Goals" data-video="aqz-KE-bpKQ">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/9bZkp7q19f0/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Football Goals</div><div class="m-cat">Sports • 1:10</div></div><div class="badge-mini">Sport</div></div>
+          </article>
+
+          <article class="m-card" data-cat="doc" data-title="Street Stories" data-video="gGdGFtwCNBE">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/V-_O7nl0Ii0/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Street Stories</div><div class="m-cat">Doc • 8:35</div></div><div class="badge-mini">Doc</div></div>
+          </article>
+
+          <article class="m-card" data-cat="color" data-title="Cinematic LUT" data-video="hTWKbfoikeg">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/kXYiU_JCYtU/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Cinematic LUT</div><div class="m-cat">Color • 0:55</div></div><div class="badge-mini">Color</div></div>
+          </article>
+
+          <article class="m-card" data-cat="anime" data-title="Anime SlowMo" data-video="C0DPdy98e4c">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/60ItHLz5WEA/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Anime SlowMo</div><div class="m-cat">Anime • 0:40</div></div><div class="badge-mini">Anime</div></div>
+          </article>
+
+          <article class="m-card" data-cat="ads" data-title="Mobility Ad" data-video="Zi_XLOBDo_Y">
+            <div class="m-thumb"><img onerror="this.src=this.src.replace('hqdefault','mqdefault')" src="https://img.youtube.com/vi/RgKAFK5djSk/hqdefault.jpg"></div>
+            <div class="m-meta"><div><div class="m-title">Mobility Ad</div><div class="m-cat">Ads • 0:30</div></div><div class="badge-mini">Ads</div></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="about-box">
+        <h3>About Editkaro.in</h3>
+        <p style="margin-top:8px;color:var(--muted);line-height:1.6;">We create high-performance edits for brands, influencers, agencies and creators. Our focus: social-first storytelling, quick turnarounds, cinematic grading and precision audio mixing.</p>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="contact-section">
+        <div class="contact-left">
+          <h3>Let’s Create Something Amazing</h3>
+          <p style="color:var(--muted);margin-top:8px;">Share your project details, goals and timeline. Our team responds quickly with a tailored plan.</p>
+        </div>
+
+        <div class="contact-right">
+          <form id="contactForm">
+            <input id="name" placeholder="Your Name" required>
+            <input id="email" type="email" placeholder="Your Email" required>
+            <input id="budget" placeholder="Estimated budget (optional)">
+            <textarea id="message" rows="5" placeholder="Tell us about your project" required></textarea>
+            <button class="send" type="submit">Send Request</button>
+            <button type="button" class="btn ghost" onclick="openWhatsApp()">WhatsApp</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="modal" class="modal">
+    <div class="player">
+      <iframe id="playerFrame" allowfullscreen></iframe>
+      <div class="meta">
+        <div id="modalTitle">Title</div>
+        <button class="btn ghost" onclick="closeModal()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const gallery=document.getElementById('gallery');
+  const filters=document.getElementById('filters');
+  const modal=document.getElementById('modal');
+  const playerFrame=document.getElementById('playerFrame');
+  const modalTitle=document.getElementById('modalTitle');
+
+  filters.addEventListener('click',(e)=>{
+    const pill=e.target.closest('.pill');
+    if(!pill)return;
+    filters.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    const val=pill.dataset.filter;
+    gallery.querySelectorAll('.m-card').forEach(c=>{
+      c.style.display=(val==='all'||c.dataset.cat===val)?'block':'none';
+    });
+  });
+
+  gallery.addEventListener('click',(e)=>{
+    const card=e.target.closest('.m-card');
+    if(!card)return;
+    openLightbox(card.dataset.video,card.dataset.title);
+  });
+
+  function openLightbox(id,title){
+    playerFrame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    modalTitle.textContent=title;
+    modal.classList.add('open');
+  }
+  function closeModal(){playerFrame.src='';modal.classList.remove('open');}
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+
+  document.getElementById('contactForm').addEventListener('submit',(e)=>{
+    e.preventDefault();
+    alert("Thanks! We will contact you soon 🤝");
+    e.target.reset();
+  });
+
+  function openWhatsApp(){window.open('https://wa.me/911234567890?text=Hi%20Editkaro.in%20team','_blank');}
+  function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});} 
+</script>
+</body>
+</html>
